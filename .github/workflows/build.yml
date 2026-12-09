@@ -28,11 +28,11 @@ jobs:
           gradle-version: '8.1.1'
 
       - name: Extract mod
-        run: unzip -q SlimeHouse-Forge-1.20.1-source.zip -d source
+        run: unzip -q SlimeHouse-Forge-1.20.1-fixed-source.zip -d source
 
-      - name: Add Forge Maven repository
+      - name: Configure Forge Maven
         run: |
-          sed -i "/repositories {/a\\        maven { url = 'https://maven.minecraftforge.net' }" source/SlimeHouse-Forge-1.20.1/settings.gradle
+          sed -i "/gradlePluginPortal()/a\\        maven { url = 'https://maven.minecraftforge.net' }" source/SlimeHouse-Forge-1.20.1/settings.gradle
 
       - name: Compile mod
         run: gradle -p source/SlimeHouse-Forge-1.20.1 build
